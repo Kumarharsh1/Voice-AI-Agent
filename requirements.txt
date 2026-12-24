@@ -1,0 +1,6 @@
+faster-whisper
+piper-tts>=1.3
+sounddevice
+soundfile
+numpy
+requests

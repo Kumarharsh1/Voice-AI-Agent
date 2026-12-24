@@ -59,3 +59,28 @@ Open http://localhost:8000 and paste your own key from https://aistudio.google.c
 - Free-tier limits and model names change.
 
 Built with help from an AI assistant.
+
+## 🔒 Local mode: no API key
+
+`local/agent.py` runs the call on your own computer. It does not run on Netlify.
+
+| Job | Tool |
+|---|---|
+| Hearing you | faster-whisper |
+| Thinking and coaching | Ollama |
+| Speaking | Piper |
+| Reading a job page | [Obscura](https://github.com/h4ckf0r0day/obscura) |
+
+1. Install [Ollama](https://ollama.com), then run `ollama pull llama3.2`
+2. Download Obscura from its [Releases](https://github.com/h4ckf0r0day/obscura/releases) and add it to your PATH (only needed for `--job-url`)
+3. Run:
+
+```
+cd local
+pip install -r requirements.txt
+python -m piper.download_voices en_US-lessac-medium
+python agent.py --scene hr
+python agent.py --job-url https://example.com/job
+```
+
+Models are downloaded once. You take turns by pressing Enter, so you cannot interrupt the caller. Follow each website's terms when reading pages.
