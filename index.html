@@ -1,62 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CallCoach: practise spoken English on a mock call</title>
-<style>
-:root{--bg:#06232b;--card:#0d3540;--ink:#eefaf6;--mut:#9cc4bc;--go:#3ddc97;--stop:#ff6b6b;--hi:#ffd166}
-*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#14606b,var(--bg) 60%) fixed;color:var(--ink)}
-main{max-width:720px;margin:auto;padding:28px 16px}h1{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}h3{margin:4px 0 8px}p{color:var(--mut)}
-.card{background:var(--card);border-radius:20px;padding:20px;margin:16px 0}
-input,select,button,textarea{font:inherit;border-radius:12px;border:1px solid #2b6470;background:#082a33;color:var(--ink);padding:11px 14px;width:100%;margin:6px 0}
-textarea{resize:vertical;min-height:96px}
-button{cursor:pointer;background:var(--go);color:#04241a;border:0;font-weight:700}button.end{background:var(--stop)}button:disabled{opacity:.5}
-.extra{margin-top:4px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
-.file{display:block;color:var(--mut);font-size:14px;margin:4px 0 6px}.file input{padding:8px;margin-top:4px}
-.hint{font-size:14px}.note{color:var(--hi);font-weight:600;margin:0 0 6px}
-.bk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#082a33;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
-.bk span{color:var(--mut);flex:1;min-width:120px}.bk button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#ff6b6b33;color:var(--ink);border:1px solid var(--stop)}
-.pres{white-space:pre-wrap;background:#082a33;border-radius:12px;padding:10px 12px;margin:8px 0}.src{font-size:13px}.src a{color:var(--hi)}
-#orb{width:120px;height:120px;margin:22px auto;border-radius:50%;background:var(--go);transform:scale(calc(1 + var(--v,0)));transition:transform .1s}
-#orb.on{animation:ring 1.6s infinite}@keyframes ring{from{box-shadow:0 0 0 0 #3ddc9799}to{box-shadow:0 0 0 34px #3ddc9700}}
-#log div{padding:8px 12px;border-radius:14px;margin:6px 0;background:#082a33;max-width:85%}#log div.you{margin-left:auto;background:#17605a}
-.stats{display:flex;gap:10px;flex-wrap:wrap}.stats b{display:block;font-size:30px;color:var(--hi)}.stats span{flex:1;min-width:130px}
-[hidden]{display:none}@media(prefers-reduced-motion:reduce){#orb{animation:none!important;transition:none}}
-</style></head><body><main>
-<h1>CallCoach</h1><p>Take a mock phone call in English, then see how you spoke.</p>
-<section class="card" id="setup">
-<input id="key" type="password" placeholder="Your Gemini API key" autocomplete="off">
-<p>Get a key at <a style="color:var(--hi)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It stays in this tab and is sent only to Google.</p>
-<select id="scene">
-<option value="hr">HR screening call</option>
-<option value="complaint">Angry customer complaint</option>
-<option value="clinic">Clinic appointment booking</option>
-<option value="shopping">Shopping: find the lowest price</option>
-</select>
-<div id="hrbox" class="extra">
-<input id="job" type="url" inputmode="url" placeholder="Job link (optional): the caller will ask about this job" autocomplete="off">
-<p id="jobmsg" class="hint" hidden></p>
-<div class="row">
-<input id="role" placeholder="Role (e.g. Frontend Developer)" autocomplete="off">
-<input id="company" placeholder="Company name (optional)" autocomplete="off">
-</div>
-<select id="exp" aria-label="Experience level">
-<option value="fresher" selected>Fresher (0–1 years)</option>
-<option value="junior">Junior (1–2 years)</option>
-<option value="mid">Mid-level (3–5 years)</option>
-<option value="senior">Senior (5+ years)</option>
-</select>
-<textarea id="resume" placeholder="Resume (optional): paste the text here" spellcheck="false"></textarea>
-<label class="file">Upload resume (.txt, .md or text .pdf)<input id="resumefile" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf"></label>
-<p id="resumemsg" class="hint" hidden></p>
-</div>
-<div id="clinicbox" class="extra" hidden>
-<p class="hint">Sunrise Clinic · Dr. Meera Nair (General Physician) · Mon–Sat, 10:00–13:00 and 17:00–20:00 IST. The receptionist checks real free slots and saves your booking. You get a booking ID.</p>
-<h3>My bookings (this browser)</h3>
-<div id="mybookings"></div>
-</div>
-<div id="shopbox" class="extra" hidden>
-<p class="hint">Say the product name during the call. The agent checks live web prices and reads the lowest one. Prices are live search results and can change. You cannot order or pay here.</p>
-</div>
-<select id="lang"><option>English</option><option>Hindi</option></select>
-<select id="model"><option value="">Voice model: choose automatically</option></select>
-<button id="start">Start call</button></section>
-<section class="card" id="call" hidden><div id="orb" class="on"></div><p id="status" role="status"></p><p id="note" class="note" hidden></p><div id="log"></div><div id="prices" hidden><h3>Live price check</h3><div id="priceout"></div></div><button class="end" id="end">End call</button></section>
-<section class="card" id="report" hidden></section>
-</main><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CallCoach: practise speaking on a mock call, in your language</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📞</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span></span><span></span><span></span><i>💬</i><i>📞</i><i>⭐</i><i>🎧</i><i>👋</i><i>✨</i></div>
+<main>
+<header>
+  <div class="intro">
+    <h1>Call<span>Coach</span></h1>
+    <p>Take a mock phone call, then see how you spoke. 12 scenes, 17 languages and accents.</p>
+    <p id="badge" class="badge" role="status">Checking…</p>
+  </div>
+  <div class="heroface"><div id="bubble" class="bubble"></div><div id="hero"></div></div>
+</header>
+
+<div id="alert" class="alert" role="alert" hidden><b>⚠️ Heads up</b><span id="alerttext"></span></div>
+<p id="note" class="toast" role="status" hidden></p>
+
+<section id="setup">
+  <h2>1. Pick a scene</h2>
+  <div id="scenes" class="scenes"></div>
+
+  <div id="hrbox" class="card">
+    <h3>💼 Your interview</h3>
+    <div class="row">
+      <label>Role<input id="role" placeholder="e.g. Frontend Developer" autocomplete="off"></label>
+      <label>Company<input id="company" placeholder="optional" autocomplete="off"></label>
+    </div>
+    <div class="row">
+      <label>Level<select id="level"></select></label>
+      <label>Round<select id="round"></select></label>
+    </div>
+    <label>Job link (optional)<input id="job" type="url" placeholder="https://…" autocomplete="off"></label>
+    <p id="jobmsg" class="hint" hidden></p>
+    <label>Resume (optional)<textarea id="resume" placeholder="Paste your resume text" spellcheck="false"></textarea></label>
+    <label class="file">📎 Upload resume (.txt, .md or text .pdf)<input id="resumefile" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf"></label>
+    <p id="resumemsg" class="hint" hidden></p>
+  </div>
+  <div id="clinicbox" class="card" hidden>
+    <h3>🩺 Sunrise Clinic (demo)</h3>
+    <label>Doctor<select id="doctor"></select></label>
+    <p class="hint">Mon–Sat, 10:00–13:00 and 17:00–20:00 IST. The receptionist checks free slots and gives you a booking ID.</p>
+    <h4>My bookings (this browser)</h4>
+    <div id="mybookings"></div>
+  </div>
+  <div id="shopbox" class="card" hidden><p class="hint">Say a product name. The agent searches live prices in India. Needs Gemini. It cannot order or pay.</p></div>
+
+  <h2>2. Pick languages</h2>
+  <div class="card row">
+    <label>🗣️ Call language<select id="lang"></select></label>
+    <label>📝 Report language<select id="reportlang"></select></label>
+  </div>
+
+  <details id="keybox" class="card">
+    <summary>🔑 Use my own API key (optional)</summary>
+    <div class="row">
+      <label class="narrow">Provider<select id="provider">
+        <option value="gemini">Google Gemini</option>
+        <option value="groq">Groq</option>
+        <option value="grok">Grok (xAI)</option>
+      </select></label>
+      <label>Secret key<input id="key" type="password" autocomplete="off" placeholder="Paste your key"></label>
+    </div>
+    <p class="hint"><a id="keylink" target="_blank" rel="noopener"></a>. <span id="keyhint"></span> Your key stays in this tab and is never saved on our server.</p>
+    <label class="check"><input type="checkbox" id="headphones"> I use headphones (lets me interrupt by voice with Groq)</label>
+    <button type="button" id="forget" class="small">Forget my key</button>
+  </details>
+
+  <button id="start" class="big">📞 Start call</button>
+</section>
+
+<section id="call" class="card" hidden>
+  <div id="stage" class="stage">
+    <span class="ripple"></span><span class="ripple"></span><span class="ripple"></span>
+    <button id="face" type="button" aria-label="Interrupt the caller"></button>
+    <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <p id="timer" class="timer">00:00</p>
+  <p id="status" role="status"></p>
+  <div id="log" class="log" aria-live="polite"></div>
+  <div id="prices" hidden><h3>Live price check</h3><div id="priceout"></div></div>
+  <button id="end" class="big end">📵 End call</button>
+</section>
+
+<section id="report" class="card" hidden>
+  <h2>Your call report</h2>
+  <div id="reportbody"></div>
+  <button id="again" class="big">🔁 Practise again</button>
+</section>
+
+<section id="history" class="card" hidden><h3>📊 My progress (saved in this browser only)</h3><div id="bars" class="bars"></div></section>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

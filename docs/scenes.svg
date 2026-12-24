@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 410" role="img" aria-label="Cartoon characters for the twelve practice scenes"><style>text{font-family:'Segoe UI',system-ui,sans-serif;text-anchor:middle}.bob{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mouth{animation:talk .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}@keyframes talk{from{transform:scaleY(.25)}}
+.ring{animation:ring 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center;opacity:0}@keyframes ring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+.dash{stroke-dasharray:8 10;animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-36}}
+.pop{animation:pop 6s ease-in-out infinite;opacity:0;transform-box:fill-box;transform-origin:center}@keyframes pop{0%{opacity:0;transform:scale(.5)}8%,28%{opacity:1;transform:scale(1)}36%,100%{opacity:0}}
+.float{animation:bob 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pop{opacity:1}}</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2f8f"/><stop offset=".55" stop-color="#141233"/><stop offset="1" stop-color="#5a1f56"/></linearGradient></defs>
+<rect width="960" height="410" rx="26" fill="url(#bg)"/><text x="480" y="44" font-size="26" font-weight="700" fill="#f6f4ff">12 scenes, one cartoon crew</text><g transform="translate(30 60) scale(0.6)"><g class="bob" style="animation-delay:0.0s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#7c6cff"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#2b2250"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><ellipse class="mouth" cx="100" cy="134" rx="13" ry="10" fill="#8a2f3b" style="animation-delay:0.0s"/></g></g><text x="90" y="220" font-size="15" font-weight="700" fill="#f6f4ff">💼 Interview</text><g transform="translate(182 60) scale(0.6)"><g class="bob" style="animation-delay:0.23s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#ff6b6b"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#5a1f1f"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="242" y="220" font-size="15" font-weight="700" fill="#f6f4ff">📦 Complaint</text><g transform="translate(334 60) scale(0.6)"><g class="bob" style="animation-delay:0.46s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#21c7a8"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#12463d"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="394" y="220" font-size="15" font-weight="700" fill="#f6f4ff">🩺 Clinic</text><g transform="translate(486 60) scale(0.6)"><g class="bob" style="animation-delay:0.69s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#ff9f43"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#4a2a0a"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><ellipse class="mouth" cx="100" cy="134" rx="13" ry="10" fill="#8a2f3b" style="animation-delay:0.69s"/></g></g><text x="546" y="220" font-size="15" font-weight="700" fill="#f6f4ff">🍽️ Restaurant</text><g transform="translate(638 60) scale(0.6)"><g class="bob" style="animation-delay:0.92s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#4dabf7"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#0d2f52"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="698" y="220" font-size="15" font-weight="700" fill="#f6f4ff">🏨 Hotel</text><g transform="translate(790 60) scale(0.6)"><g class="bob" style="animation-delay:1.15s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#5c7cfa"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#1c2a5e"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="850" y="220" font-size="15" font-weight="700" fill="#f6f4ff">✈️ Immigration</text><g transform="translate(30 230) scale(0.6)"><g class="bob" style="animation-delay:1.38s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#38b26c"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#123d24"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><ellipse class="mouth" cx="100" cy="134" rx="13" ry="10" fill="#8a2f3b" style="animation-delay:1.38s"/></g></g><text x="90" y="390" font-size="15" font-weight="700" fill="#f6f4ff">🏦 Bank</text><g transform="translate(182 230) scale(0.6)"><g class="bob" style="animation-delay:1.61s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#cc5de8"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#3d1450"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="242" y="390" font-size="15" font-weight="700" fill="#f6f4ff">💻 Tech support</text><g transform="translate(334 230) scale(0.6)"><g class="bob" style="animation-delay:1.84s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#f06595"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#4d1030"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="394" y="390" font-size="15" font-weight="700" fill="#f6f4ff">🎓 Admission</text><g transform="translate(486 230) scale(0.6)"><g class="bob" style="animation-delay:2.07s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#fab005"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#4d3800"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><ellipse class="mouth" cx="100" cy="134" rx="13" ry="10" fill="#8a2f3b" style="animation-delay:2.07s"/></g></g><text x="546" y="390" font-size="15" font-weight="700" fill="#f6f4ff">📈 Sales</text><g transform="translate(638 230) scale(0.6)"><g class="bob" style="animation-delay:2.3s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#22b8cf"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#06404a"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="698" y="390" font-size="15" font-weight="700" fill="#f6f4ff">💬 Free talk</text><g transform="translate(790 230) scale(0.6)"><g class="bob" style="animation-delay:2.53s">
+<path d="M30 230c4-52 34-66 70-66s66 14 70 66z" fill="#ff7eb6"/><rect x="86" y="140" width="28" height="30" rx="12" fill="#f2b891"/>
+<ellipse cx="100" cy="98" rx="52" ry="58" fill="#ffcfa8"/><path d="M48 92c-4-70 108-70 104 0-10-22-24-26-30-36-14 20-46 26-74 36z" fill="#571a38"/>
+<g class="eyes"><ellipse cx="80" cy="102" rx="7" ry="9" fill="#222b45"/><ellipse cx="120" cy="102" rx="7" ry="9" fill="#222b45"/></g>
+<circle cx="66" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><circle cx="134" cy="120" r="8" fill="#ff8f8f" opacity=".45"/><path d="M85 129q15 14 30 0" stroke="#8a2f3b" stroke-width="5" fill="none"/></g></g><text x="850" y="390" font-size="15" font-weight="700" fill="#f6f4ff">🛒 Price finder</text></svg>
