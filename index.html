@@ -16,6 +16,8 @@ button{cursor:pointer;background:var(--go);color:#04241a;border:0;font-weight:70
 <section class="card" id="setup">
 <input id="key" type="password" placeholder="Your Gemini API key" autocomplete="off">
 <p>Get a key at <a style="color:var(--hi)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It stays in this tab and is sent only to Google.</p>
+<input id="job" type="url" inputmode="url" placeholder="Job link (optional): the caller will ask about this job" autocomplete="off">
+<p id="jobmsg" hidden></p>
 <select id="scene"><option value="hr">HR screening call</option><option value="complaint">Angry customer complaint</option><option value="clinic">Booking a doctor’s appointment</option></select>
 <select id="lang"><option>English</option><option>Hindi</option></select>
 <select id="model"><option value="">Voice model: choose automatically</option></select>

@@ -42,6 +42,7 @@ sequenceDiagram
 - Three scenes: HR screening, customer complaint, doctor's appointment
 - Live two-way voice with interruption handling (Gemini Live API)
 - Live transcript
+- Optional job link: paste a job page link and the caller asks about that job (on the Netlify site)
 - Report with speaking speed, filler words and better sentences (English or Hindi)
 
 ## Run locally
@@ -50,7 +51,9 @@ Open http://localhost:8000 and paste your own key from https://aistudio.google.c
 
 ## Deploy
 - Netlify: import this repo. No build command; publish directory `.`
-- Render: New Static Site. Build command empty; publish directory `.`
+- The job link feature uses a Netlify Function (`netlify/functions/read-job.mjs`). It reads the page with plain fetch, needs no key and no browser.
+- On a plain local server (`python -m http.server`) the function does not run. The call still works; leave the job link empty or use `netlify dev`.
+- Render: New Static Site. Build command empty; publish directory `.` (the job link needs a small server, so it is off there).
 
 ## Limitations
 - Each user brings their own API key. Never commit a key.
@@ -102,5 +105,6 @@ flowchart LR
 | Folder | What is in it |
 |---|---|
 | `index.html`, `app.js` | Web app (Gemini Live + Gemini Flash), deployed on Netlify |
+| `netlify/functions/read-job.mjs` | Netlify Function that reads a job page for the job link feature |
 | `docs/` | Cartoon animation used in this README |
 | `local/` | No-API-key mode: `agent.py`, `requirements.txt`, `get_obscura.py` |

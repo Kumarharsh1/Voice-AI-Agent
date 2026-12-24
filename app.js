@@ -48,13 +48,25 @@ async function startMic(){
 $('start').onclick=async()=>{
   key=$('key').value.trim();if(!key)return $('key').focus();
   $('start').disabled=true;
+  let job='';
   try{
+    const link=$('job').value.trim();
+    if(link){
+      $('jobmsg').textContent='Reading the job link…';$('jobmsg').hidden=false;
+      try{
+        const r=await fetch('/.netlify/functions/read-job?url='+encodeURIComponent(link)),j=await r.json();
+        if(!r.ok)throw Error(j.error||'Could not read that link.');
+        job=j.text;$('jobmsg').textContent='Job link read: '+(j.title||link).slice(0,80);
+      }catch(e){
+        $('jobmsg').textContent='Job link failed: '+e.message+' (clear the link to start without it, or use local/agent.py --job-url)';$('start').disabled=false;return;
+      }
+    }else $('jobmsg').hidden=true;
     const model=await pickModel();try{sessionStorage.setItem('k',key)}catch{}
     outCtx=new AudioContext();turns=[];speech=0;$('log').textContent='';
     $('setup').hidden=$('report').hidden=true;$('call').hidden=false;$('status').textContent='Ringing…';
     ws=new WebSocket(API.replace('https','wss')+'ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+key);
     ws.onopen=()=>ws.send(JSON.stringify({setup:{model,generationConfig:{responseModalities:['AUDIO']},inputAudioTranscription:{},outputAudioTranscription:{},
-      systemInstruction:{parts:[{text:SCENES[$('scene').value]+' This is a phone call. Speak English, in short natural sentences. Never break character.'}]}}}));
+      systemInstruction:{parts:[{text:SCENES[$('scene').value]+(job?' The user is practising for this job. Use the job details to ask relevant questions:\n'+job:'')+' This is a phone call. Speak English, in short natural sentences. Never break character.'}]}}}));
     ws.onmessage=async e=>{
       const m=JSON.parse(typeof e.data==='string'?e.data:await e.data.text());
       if(m.setupComplete){await startMic().catch(fail);$('status').textContent='Connected. You can interrupt at any time.';ws.send(JSON.stringify({realtimeInput:{text:'The call has connected. Greet me and begin.'}}))}
