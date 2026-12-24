@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" role="img" aria-label="Two ways to run CallCoach: the web app on Netlify with Gemini Live and Gemini Flash, or local mode with faster-whisper, Ollama and Piper for free">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+    <path d="M0 0L10 5L0 10z" fill="#2b6470"/>
+  </marker>
+</defs>
+<style>
+text{font-family:'Segoe UI',system-ui,sans-serif;text-anchor:middle}
+.title{font-size:24px;font-weight:800;fill:#eefaf6}
+.sub{font-size:13px;fill:#9cc4bc}
+.h{font-size:20px;font-weight:800;fill:#eefaf6}
+.bx{font-size:13.5px;font-weight:600;fill:#eefaf6}
+.bxd{font-size:13.5px;font-weight:700;fill:#04241a}
+.note{font-size:12.5px;fill:#9cc4bc}
+.flow{stroke:#2b6470;stroke-width:3;stroke-dasharray:5 7;fill:none;marker-end:url(#arr)}
+.pulse{animation:pulse 1.6s linear infinite;opacity:0}
+@keyframes pulse{0%{opacity:0}15%{opacity:1}85%{opacity:1}100%{opacity:0}}
+.glow{animation:glow 2.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pulse{opacity:1}}
+</style>
+
+<rect width="960" height="500" rx="24" fill="#06232b"/>
+<text x="480" y="38" class="title">Same call, two engines</text>
+
+<!-- ===== LEFT: WEB APP ===== -->
+<rect x="24" y="56" width="444" height="424" rx="20" fill="#0d3540" stroke="#2b6470" stroke-width="2"/>
+<text x="246" y="90" class="h">Web app</text>
+<text x="246" y="111" class="sub">Runs on Netlify · needs a free Gemini key</text>
+
+<rect x="60" y="136" width="372" height="46" rx="14" fill="#082a33" stroke="#2b6470" stroke-width="2"/>
+<text x="246" y="165" class="bx">You speak English (mic in your browser)</text>
+
+<rect x="60" y="210" width="372" height="46" rx="14" fill="#3ddc97"/>
+<text x="246" y="239" class="bxd">Caller agent · Gemini Live replies by voice</text>
+
+<rect x="60" y="284" width="372" height="46" rx="14" fill="#ff8f6b"/>
+<text x="246" y="313" class="bxd">You end the call · Coach agent reads it</text>
+
+<rect x="60" y="358" width="372" height="46" rx="14" fill="#082a33" stroke="#ffd166" stroke-width="2"/>
+<text x="246" y="387" class="bx">Report: score, strengths, better lines</text>
+
+<path class="flow" d="M246 182L246 208"/>
+<path class="flow" d="M246 256L246 282"/>
+<path class="flow" d="M246 330L246 356"/>
+
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite" path="M246 182L246 210"/></circle>
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="-.5s" repeatCount="indefinite" path="M246 256L246 284"/></circle>
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="-1s" repeatCount="indefinite" path="M246 330L246 358"/></circle>
+
+<text x="246" y="446" class="note">No install. Your key stays in this browser tab.</text>
+<text x="246" y="465" class="note">Job link: a Netlify Function reads the page.</text>
+
+<!-- ===== RIGHT: LOCAL MODE ===== -->
+<rect x="492" y="56" width="444" height="424" rx="20" fill="#0d3540" stroke="#2b6470" stroke-width="2"/>
+<text x="714" y="90" class="h">Local mode</text>
+<text x="714" y="111" class="sub">Runs on your computer · no API key</text>
+
+<rect x="528" y="136" width="372" height="46" rx="14" fill="#082a33" stroke="#2b6470" stroke-width="2"/>
+<text x="714" y="165" class="bx">You speak English (microphone)</text>
+
+<rect x="528" y="210" width="372" height="46" rx="14" fill="#082a33" stroke="#2b6470" stroke-width="2"/>
+<text x="714" y="239" class="bx">faster-whisper turns your voice into text</text>
+
+<rect x="528" y="284" width="372" height="46" rx="14" fill="#3ddc97"/>
+<text x="714" y="313" class="bxd">Ollama plays the Caller · Piper speaks</text>
+
+<rect x="528" y="358" width="372" height="46" rx="14" fill="#ff8f6b"/>
+<text x="714" y="387" class="bxd">Ollama becomes the Coach · report</text>
+
+<path class="flow" d="M714 182L714 208"/>
+<path class="flow" d="M714 256L714 282"/>
+<path class="flow" d="M714 330L714 356"/>
+
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="-.25s" repeatCount="indefinite" path="M714 182L714 210"/></circle>
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="-.75s" repeatCount="indefinite" path="M714 256L714 284"/></circle>
+<circle class="pulse" r="4.5" fill="#ffd166"><animateMotion dur="1.5s" begin="-1.25s" repeatCount="indefinite" path="M714 330L714 358"/></circle>
+
+<text x="714" y="446" class="note">Install once: Ollama, faster-whisper and Piper.</text>
+<text x="714" y="465" class="note">Job link: Obscura reads the page, then Ollama.</text>
+</svg>
