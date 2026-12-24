@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CallCoach: practise spoken English on a mock call</title>
+<style>
+:root{--bg:#06232b;--card:#0d3540;--ink:#eefaf6;--mut:#9cc4bc;--go:#3ddc97;--stop:#ff6b6b;--hi:#ffd166}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#14606b,var(--bg) 60%) fixed;color:var(--ink)}
+main{max-width:720px;margin:auto;padding:28px 16px}h1{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}p{color:var(--mut)}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:16px 0}
+input,select,button{font:inherit;border-radius:12px;border:1px solid #2b6470;background:#082a33;color:var(--ink);padding:11px 14px;width:100%;margin:6px 0}
+button{cursor:pointer;background:var(--go);color:#04241a;border:0;font-weight:700}button.end{background:var(--stop)}button:disabled{opacity:.5}
+#orb{width:120px;height:120px;margin:22px auto;border-radius:50%;background:var(--go);transform:scale(calc(1 + var(--v,0)));transition:transform .1s}
+#orb.on{animation:ring 1.6s infinite}@keyframes ring{from{box-shadow:0 0 0 0 #3ddc9799}to{box-shadow:0 0 0 34px #3ddc9700}}
+#log div{padding:8px 12px;border-radius:14px;margin:6px 0;background:#082a33;max-width:85%}#log div.you{margin-left:auto;background:#17605a}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stats b{display:block;font-size:30px;color:var(--hi)}.stats span{flex:1;min-width:130px}
+[hidden]{display:none}@media(prefers-reduced-motion:reduce){#orb{animation:none!important;transition:none}}
+</style></head><body><main>
+<h1>CallCoach</h1><p>Take a mock phone call in English, then see how you spoke.</p>
+<section class="card" id="setup">
+<input id="key" type="password" placeholder="Your Gemini API key" autocomplete="off">
+<p>Get a key at <a style="color:var(--hi)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It stays in this tab and is sent only to Google.</p>
+<select id="scene"><option value="hr">HR screening call</option><option value="complaint">Angry customer complaint</option><option value="clinic">Booking a doctor’s appointment</option></select>
+<select id="lang"><option>English</option><option>Hindi</option></select>
+<select id="model"><option value="">Voice model: choose automatically</option></select>
+<button id="start">Start call</button></section>
+<section class="card" id="call" hidden><div id="orb" class="on"></div><p id="status" role="status"></p><div id="log"></div><button class="end" id="end">End call</button></section>
+<section class="card" id="report" hidden></section>
+</main><script src="app.js"></script></body></html>
