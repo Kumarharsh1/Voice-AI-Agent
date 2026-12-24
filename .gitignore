@@ -1,4 +1,5 @@
 local/bin/
+node_modules/
 *.onnx
 *.onnx.json
 __pycache__/

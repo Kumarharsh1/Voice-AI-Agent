@@ -2,10 +2,17 @@
 <style>
 :root{--bg:#06232b;--card:#0d3540;--ink:#eefaf6;--mut:#9cc4bc;--go:#3ddc97;--stop:#ff6b6b;--hi:#ffd166}
 *{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#14606b,var(--bg) 60%) fixed;color:var(--ink)}
-main{max-width:720px;margin:auto;padding:28px 16px}h1{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}p{color:var(--mut)}
+main{max-width:720px;margin:auto;padding:28px 16px}h1{font-size:clamp(28px,6vw,44px);margin:0;line-height:1.1}h3{margin:4px 0 8px}p{color:var(--mut)}
 .card{background:var(--card);border-radius:20px;padding:20px;margin:16px 0}
-input,select,button{font:inherit;border-radius:12px;border:1px solid #2b6470;background:#082a33;color:var(--ink);padding:11px 14px;width:100%;margin:6px 0}
+input,select,button,textarea{font:inherit;border-radius:12px;border:1px solid #2b6470;background:#082a33;color:var(--ink);padding:11px 14px;width:100%;margin:6px 0}
+textarea{resize:vertical;min-height:96px}
 button{cursor:pointer;background:var(--go);color:#04241a;border:0;font-weight:700}button.end{background:var(--stop)}button:disabled{opacity:.5}
+.extra{margin-top:4px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.file{display:block;color:var(--mut);font-size:14px;margin:4px 0 6px}.file input{padding:8px;margin-top:4px}
+.hint{font-size:14px}.note{color:var(--hi);font-weight:600;margin:0 0 6px}
+.bk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#082a33;border-radius:12px;padding:10px 12px;margin:6px 0;font-size:14px}
+.bk span{color:var(--mut);flex:1;min-width:120px}.bk button{width:auto;margin:0;padding:6px 12px;font-size:13px;background:#ff6b6b33;color:var(--ink);border:1px solid var(--stop)}
+.pres{white-space:pre-wrap;background:#082a33;border-radius:12px;padding:10px 12px;margin:8px 0}.src{font-size:13px}.src a{color:var(--hi)}
 #orb{width:120px;height:120px;margin:22px auto;border-radius:50%;background:var(--go);transform:scale(calc(1 + var(--v,0)));transition:transform .1s}
 #orb.on{animation:ring 1.6s infinite}@keyframes ring{from{box-shadow:0 0 0 0 #3ddc9799}to{box-shadow:0 0 0 34px #3ddc9700}}
 #log div{padding:8px 12px;border-radius:14px;margin:6px 0;background:#082a33;max-width:85%}#log div.you{margin-left:auto;background:#17605a}
@@ -16,12 +23,40 @@ button{cursor:pointer;background:var(--go);color:#04241a;border:0;font-weight:70
 <section class="card" id="setup">
 <input id="key" type="password" placeholder="Your Gemini API key" autocomplete="off">
 <p>Get a key at <a style="color:var(--hi)" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>. It stays in this tab and is sent only to Google.</p>
+<select id="scene">
+<option value="hr">HR screening call</option>
+<option value="complaint">Angry customer complaint</option>
+<option value="clinic">Clinic appointment booking</option>
+<option value="shopping">Shopping: find the lowest price</option>
+</select>
+<div id="hrbox" class="extra">
 <input id="job" type="url" inputmode="url" placeholder="Job link (optional): the caller will ask about this job" autocomplete="off">
-<p id="jobmsg" hidden></p>
-<select id="scene"><option value="hr">HR screening call</option><option value="complaint">Angry customer complaint</option><option value="clinic">Booking a doctor’s appointment</option></select>
+<p id="jobmsg" class="hint" hidden></p>
+<div class="row">
+<input id="role" placeholder="Role (e.g. Frontend Developer)" autocomplete="off">
+<input id="company" placeholder="Company name (optional)" autocomplete="off">
+</div>
+<select id="exp" aria-label="Experience level">
+<option value="fresher" selected>Fresher (0–1 years)</option>
+<option value="junior">Junior (1–2 years)</option>
+<option value="mid">Mid-level (3–5 years)</option>
+<option value="senior">Senior (5+ years)</option>
+</select>
+<textarea id="resume" placeholder="Resume (optional): paste the text here" spellcheck="false"></textarea>
+<label class="file">Upload resume (.txt, .md or text .pdf)<input id="resumefile" type="file" accept=".txt,.md,.pdf,text/plain,application/pdf"></label>
+<p id="resumemsg" class="hint" hidden></p>
+</div>
+<div id="clinicbox" class="extra" hidden>
+<p class="hint">Sunrise Clinic · Dr. Meera Nair (General Physician) · Mon–Sat, 10:00–13:00 and 17:00–20:00 IST. The receptionist checks real free slots and saves your booking. You get a booking ID.</p>
+<h3>My bookings (this browser)</h3>
+<div id="mybookings"></div>
+</div>
+<div id="shopbox" class="extra" hidden>
+<p class="hint">Say the product name during the call. The agent checks live web prices and reads the lowest one. Prices are live search results and can change. You cannot order or pay here.</p>
+</div>
 <select id="lang"><option>English</option><option>Hindi</option></select>
 <select id="model"><option value="">Voice model: choose automatically</option></select>
 <button id="start">Start call</button></section>
-<section class="card" id="call" hidden><div id="orb" class="on"></div><p id="status" role="status"></p><div id="log"></div><button class="end" id="end">End call</button></section>
+<section class="card" id="call" hidden><div id="orb" class="on"></div><p id="status" role="status"></p><p id="note" class="note" hidden></p><div id="log"></div><div id="prices" hidden><h3>Live price check</h3><div id="priceout"></div></div><button class="end" id="end">End call</button></section>
 <section class="card" id="report" hidden></section>
-</main><script src="app.js"></script></body></html>
+</main><script type="module" src="app.js"></script></body></html>
