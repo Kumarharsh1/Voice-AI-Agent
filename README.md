@@ -4,6 +4,8 @@
 
 **Practise speaking on a phone call, then get a friendly report.**
 
+### 🚀 [Try the live app → callcoach-kumarharsh.netlify.app](https://callcoach-kumarharsh.netlify.app/)
+
 ![Voice](https://img.shields.io/badge/Voice-Gemini_Live-7c6cff)
 ![Fallback](https://img.shields.io/badge/Fallback-Groq_%7C_Grok-ff9f43)
 ![Languages](https://img.shields.io/badge/Languages-17_options-3ddc97)
