@@ -1,7 +1,7 @@
 {
   "name": "callcoach",
   "private": true,
-  "description": "CallCoach voice mock-call app: web app + local no-key mode",
+  "description": "CallCoach voice phone-call app: web app + local no-key mode",
   "dependencies": {
     "@netlify/blobs": "^11.1.4"
   },

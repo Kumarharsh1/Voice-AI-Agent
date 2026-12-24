@@ -1,4 +1,4 @@
-"""Offline mock-call coach: no API keys. Ollama + faster-whisper + Piper, Obscura for job pages."""
+"""Offline phone-call coach: no API keys. Ollama + faster-whisper + Piper, Obscura for job pages."""
 import argparse, subprocess, wave, tempfile, os
 import numpy as np, requests, sounddevice as sd, soundfile as sf
 from faster_whisper import WhisperModel

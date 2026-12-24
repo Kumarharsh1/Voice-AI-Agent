@@ -2,7 +2,7 @@
 
 <img src="docs/hero.svg" alt="Cartoon: you and an AI caller chat on the phone in many languages" width="100%">
 
-**Practise speaking on a mock phone call, then get a friendly report.**
+**Practise speaking on a phone call, then get a friendly report.**
 
 ![Voice](https://img.shields.io/badge/Voice-Gemini_Live-7c6cff)
 ![Fallback](https://img.shields.io/badge/Fallback-Groq_%7C_Grok-ff9f43)
