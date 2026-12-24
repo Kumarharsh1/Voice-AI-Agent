@@ -8,9 +8,15 @@ SCENES = {"hr": "You are an HR recruiter on a short screening call. Ask one ques
           "complaint": "You are an annoyed customer with a late delivery. The user is the support agent.",
           "clinic": "You are a clinic receptionist booking an appointment."}
 
+def obscura_bin():
+    """Find Obscura: OBSCURA_BIN env var, local/bin next to this file, or PATH."""
+    exe = "obscura.exe" if os.name == "nt" else "obscura"
+    local = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bin", exe)
+    return os.environ.get("OBSCURA_BIN") or (local if os.path.exists(local) else "obscura")
+
 def read_job(url):
     """Read a job page with Obscura and return its text (cut to fit a small model)."""
-    r = subprocess.run(["obscura", "fetch", url, "--dump", "text", "--quiet"],
+    r = subprocess.run([obscura_bin(), "fetch", url, "--dump", "text", "--quiet"],
                        capture_output=True, text=True, encoding="utf-8", timeout=60)
     if r.returncode or not r.stdout.strip():
         raise SystemExit("Obscura could not read that page: " + r.stderr[-300:])

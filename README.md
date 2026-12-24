@@ -72,7 +72,12 @@ Built with help from an AI assistant.
 | Reading a job page | [Obscura](https://github.com/h4ckf0r0day/obscura) |
 
 1. Install [Ollama](https://ollama.com), then run `ollama pull llama3.2`
-2. Download Obscura from its [Releases](https://github.com/h4ckf0r0day/obscura/releases) and add it to your PATH (only needed for `--job-url`)
+2. Install Obscura (only needed for `--job-url`). Obscura is a separate repo: [h4ckf0r0day/obscura](https://github.com/h4ckf0r0day/obscura). Our script downloads its latest binary into `local/bin`:
+
+```
+python local/get_obscura.py
+```
+
 3. Run:
 
 ```
@@ -84,3 +89,18 @@ python agent.py --job-url https://example.com/job
 ```
 
 Models are downloaded once. You take turns by pressing Enter, so you cannot interrupt the caller. Follow each website's terms when reading pages.
+
+```mermaid
+flowchart LR
+    You[You speak] --> Whisper[faster-whisper hears you]
+    Whisper --> Ollama[Ollama thinks and coaches]
+    Ollama --> Piper[Piper speaks]
+    Piper --> You
+    Obscura[Obscura reads a job page] --> Ollama
+```
+
+| Folder | What is in it |
+|---|---|
+| `index.html`, `app.js` | Web app (Gemini Live + Gemini Flash), deployed on Netlify |
+| `docs/` | Cartoon animation used in this README |
+| `local/` | No-API-key mode: `agent.py`, `requirements.txt`, `get_obscura.py` |
